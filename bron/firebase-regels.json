@@ -1,0 +1,17 @@
+{
+  "rules": {
+    "spelers": {
+      ".read": true,
+      "$id": {
+        ".write": "newData.exists() && $id.matches(/^[a-z0-9]{20}$/)",
+        ".validate": "newData.hasChildren(['p','w','t','g'])",
+        "n": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 12" },
+        "p": { ".validate": "newData.isNumber() && newData.val() >= 0 && ((!data.exists() && newData.val() <= 1000) || (data.exists() && newData.val() >= data.val() && newData.val() <= data.val() + 200))" },
+        "w": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= newData.parent().child('p').val() && (!data.exists() || newData.val() >= data.val())" },
+        "g": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= newData.parent().child('p').val() && (!data.exists() || newData.val() >= data.val())" },
+        "t": { ".validate": "newData.isNumber() && newData.val() >= 0 && ((!data.exists() && newData.val() <= 1000000) || (data.exists() && newData.val() >= data.val() && newData.val() <= data.val() + 100000))" },
+        "$anders": { ".validate": false }
+      }
+    }
+  }
+}

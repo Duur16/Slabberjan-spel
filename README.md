@@ -2,7 +2,11 @@
 Het oude slabberjan spel digitaal speelbaar gemaakt. Tegen de computer of andere spelers.
 
 ## Spelen
+Open https://duur16.github.io/Slabberjan-spel/ en tik op "Samen spelen" om anderen uit te nodigen. Niemand heeft een account nodig.
 
-Open https://duur16.github.io/Slabberjan-spel/ en tik op "Open een tafel" om anderen uit te nodigen. Niemand heeft een account nodig.
+Telefoons verbinden rechtstreeks met elkaar (PeerJS). Lukt dat niet, dan gaat het verkeer versleuteld via openbare doorgeefservers (MQTT).
 
-Het hele spel zit in `index.html`. Spelers verbinden rechtstreeks met de telefoon van wie de tafel opent (via PeerJS).
+## Aanpassen
+De bron staat in `bron/`. Bouwen: `python3 bron/bouw.py .` maakt `index.html` (deze website) en `claude.html` (versie voor Claude, niet nodig voor de site).
+
+De gedeelde ranglijst gebruikt een Firebase Realtime Database: het adres staat in `bron/ranglijst-adres.txt`, de regels in `bron/firebase-regels.json`.
