@@ -100,7 +100,7 @@ label{display:grid;gap:4px;font-weight:700}
 <section class="sch" data-s="nodig" hidden>
 <h2>Nodig de anderen uit</h2>
 <p>Uitnodigen: tik op Delen (Share) bij deze pagina en voeg mensen toe op e-mailadres. Zij openen de link met hun eigen Claude-account. Met alleen een openbare link kun je niet meespelen.</p>
-<h3 id="binnenkop"></h3><ul class="lijst" id="guests"></ul>
+<h3 id="binnenkop"></h3><ul class="lijst" id="guests"></ul><button class="quiet chatk breed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Chat met de tafel</span><i></i></button>
 <button class="go groot" id="nodigok"></button>
 </section>
 
@@ -114,7 +114,7 @@ label{display:grid;gap:4px;font-weight:700}
 <section class="sch" data-s="wacht" hidden>
 <h2 id="wachtkop"></h2><p id="ostat"></p>
 <div id="wachtbol" aria-hidden="true"><i></i><i></i><i></i></div>
-<button class="quiet" id="leave">Van tafel gaan</button>
+<button class="quiet chatk breed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Chat met de tafel</span><i></i></button><button class="quiet" id="leave">Van tafel gaan</button>
 </section>
 
 <section class="sch" data-s="inst" hidden>
@@ -154,6 +154,10 @@ label{display:grid;gap:4px;font-weight:700}
 .d3 .seat{width:max-content;max-width:92px;pointer-events:none;font-size:14px}.d3 .seat b{background:#24100fd9;padding:1px 7px}.d3 .seat.on b{background:var(--brass)}.d3 .seat .c{white-space:nowrap;height:auto;min-height:15px}.d3 .seat.out{opacity:.6}
 .d3 .seat em{font-style:normal;font-weight:800;background:var(--paper);color:var(--ink);border-radius:7px;padding:0 6px}
 .d3 #mid{top:10px;transform:translateX(-50%);width:min(92%,560px);gap:4px;pointer-events:none}.d3 #say{min-height:1.2em;background:#24100fcc;border-radius:12px;padding:7px 14px;width:auto;font-size:clamp(17px,4.6vw,25px)}.d3 #pot{background:#24100fcc;font-size:14px;padding:2px 10px}.d3 #pot div{display:none}.d3 #pot{position:absolute;left:10px;bottom:12px;padding:6px 12px;font-size:15px;pointer-events:none}
+#chspel{position:absolute;right:158px;bottom:8px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--paper);color:var(--ink);box-shadow:0 2px 6px #0008}.chatk{position:relative}.chatk svg{width:26px;height:26px;display:block;margin:auto}.chatk.breed{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:8px}.chatk.breed svg{margin:0}.chatk i{position:absolute;right:-3px;top:-5px;min-width:21px;height:21px;padding:0 5px;border-radius:11px;background:#c8372d;color:#fff;font:800 13px/21px system-ui,sans-serif}.chatk.breed i{position:static}.chatk i:empty{display:none}
+#praatje{position:absolute;left:50%;top:8px;transform:translateX(-50%);max-width:calc(100% - 20px);width:max-content;min-height:0;padding:7px 14px;border-radius:14px;background:var(--paper);color:var(--ink);font-size:16px;font-weight:500;line-height:1.25;text-align:left;box-shadow:0 3px 10px #0009;z-index:2;overflow-wrap:anywhere}
+#chat{margin-top:10px;padding:12px 18px}#chat h2{margin:0 0 10px}#chat p{font-size:14px;margin:10px 0}#chlijst{height:min(32dvh,300px);overflow-y:auto;overscroll-behavior:contain;background:#24170f0d;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:7px;outline-offset:-2px}#chlijst div{max-width:85%;align-self:flex-start;background:#fff;border-radius:12px 12px 12px 3px;padding:6px 11px;overflow-wrap:anywhere;line-height:1.3}#chlijst b{display:block;font-size:14px;color:var(--blue)}#chlijst div.ik{align-self:flex-end;background:#f6d88a;border-radius:12px 12px 3px 12px}#chlijst div.weg{opacity:.55}#chlijst>span{margin:auto;text-align:center}
+#chat #chkop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#chat #chkop h2{margin:0}#chat #chdicht{width:44px;height:44px;min-height:44px;margin:0;padding:0;background:#24170f14;color:var(--ink)}#chdicht svg{width:22px;height:22px;display:block;margin:auto}@media(max-width:350px){#chspel{right:8px;bottom:58px}}#chsnel{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}#chat #chsnel button{width:100%;margin:0;min-height:38px;padding:4px 6px;font-size:15px;background:#24170f14;color:var(--ink)}#chform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#chform{margin-top:10px}#chat #chform input,#chat #chform button{margin:0;width:auto;min-width:0}#chbeurt{width:100%;margin:0 0 10px;background:#f0b93a;color:#24170f}
 #reac{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}#reac button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--paper);box-shadow:0 2px 6px #0008}#reac button:active{transform:scale(.9)}#reac svg,.bub svg{width:34px;height:34px;display:block;margin:auto}
 .bub{position:absolute;left:50%;bottom:calc(100% + 3px);margin-left:-23px;width:46px;height:46px;border-radius:50%;background:var(--paper);display:grid;place-items:center;box-shadow:0 3px 8px #0008;animation:plop .25s ease-out}@keyframes plop{from{transform:scale(.2)}70%{transform:scale(1.15)}}
 .d3.solo~#hand{grid-template-columns:minmax(0,1fr);min-height:138px;text-align:center}.d3.solo~#hand #mine{display:none}.d3.solo~#hand #act{justify-content:center}
@@ -165,7 +169,7 @@ label{display:grid;gap:4px;font-weight:700}
 #log li{padding:3px 0}#log li.nw{font-weight:800}
 </style>
 <main id="game" hidden>
-<div id="table"><div id="seats"></div><div id="mid"><div id="say" class="shout" aria-live="polite"></div></div><div id="pot"></div><div id="reac" role="group" aria-label="Reageren"></div></div>
+<div id="table"><div id="seats"></div><div id="mid"><div id="say" class="shout" aria-live="polite"></div></div><div id="pot"></div><button id="praatje" hidden></button><button id="chspel" class="chatk" hidden aria-label="Chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9h8M8 12h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><i></i></button><div id="reac" role="group" aria-label="Reageren"></div></div>
 <div class="golf"></div><section id="hand"><div id="mine"></div><div><strong id="ht"></strong><span id="hs"></span><div id="act"></div></div></section>
 <div id="logkop"><span>Verloop</span><button class="quiet" id="logdraai"></button></div>
 <ol id="log" aria-label="Verloop"></ol>
@@ -212,6 +216,8 @@ dialog button{width:100%;margin-top:16px;background:var(--blue);color:#fff}
 #blad{width:min(1040px,100vw - 12px);max-height:94dvh;padding:12px}#bladrol{overflow:auto;max-height:calc(94dvh - 150px);border-radius:8px}#blad img{display:block;width:100%;cursor:zoom-in}#blad.groot img{width:1000px;max-width:none;cursor:zoom-out}#blad .twee button{margin-top:10px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);width:min(360px,100vw - 28px);background:var(--paper);color:var(--ink);border-radius:16px;padding:10px 14px;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;box-shadow:0 8px 26px #000a;transition:transform .35s;z-index:9;line-height:1.25;visibility:hidden}#toast.op{transform:translate(-50%,0);visibility:visible}#toast svg{width:52px}#toast b{display:block;font-size:18px}
 </style>
+<dialog id="chat" aria-label="Chat"><div id="chkop"><h2>Chat</h2><button id="chdicht" aria-label="Sluiten"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></div><button id="chbeurt" hidden>Jij bent aan de beurt!</button><div id="chlijst" role="log" tabindex="0" autofocus></div>
+<form id="chform"><input id="chin" maxlength="120" autocomplete="off" enterkeyhint="send" placeholder="Typ een bericht" aria-label="Bericht"><button>Stuur</button></form><div id="chsnel"><button>Goeiendag!</button><button>Schiet 's op!</button><button>Mooi gespeeld!</button><button>Nog een potje?</button></div><p>Iedereen aan deze tafel kan meelezen. Na het spel is de chat weg.</p></dialog>
 <dialog id="stand" aria-label="Stand, ranglijst en prestaties">
 <div id="tabs" role="tablist"><button role="tab" data-t="avond" aria-controls="t-avond">Vanavond</button><button role="tab" data-t="rang" aria-controls="t-rang">Ranglijst</button><button role="tab" data-t="prijs" aria-controls="t-prijs">Prestaties</button></div>
 <div id="t-avond" role="tabpanel"><h2>Stand van de avond</h2><div id="standlijst"></div><button id="avondweg" class="licht">Begin een nieuwe avond</button></div>
@@ -378,6 +384,27 @@ async function toonRang(){const nr=++lijstT;$('rnaam').value=store.ik.n;$('rmee'
  $('rang').innerHTML=rij.length?rij.map((r,i)=>i<25||mij.has(r.id)?li(r,i):'').join(''):`<li><span></span><span>${soort==='k'&&l.length?'Winstkans telt vanaf vijf potjes.':'Nog niemand. Speel een potje!'}</span></li>`}
 $('rangsoort').onclick=e=>{const b=e.target.closest('button');if(b){soort=b.dataset.s;toonRang()}};
 
+/* ---------- chat: gasten sturen hun berichten naar de tafelbaas, die geeft de laatste twintig aan iedereen door ---------- */
+let CH=[],chUit=[],chGezien=0,chNieuw=0,chK=0,chMk=0,chHoor={},chMijn=new Set,chVers=true,praatT=0;
+const chBaas=()=>!!room&&!G?.client&&!!(hosting||G?.online),chKan=()=>chBaas()||!!room&&!!want;
+const chWis=()=>{CH=[];chHoor={};chGezien=chNieuw=0;chVers=true;ss('chat','');if(chUit.length){chUit=[];room?.presence({ch:[]}).catch(()=>{})}if($('chat').open)$('chat').close();chToon()};
+const chBij=(n,t,mk)=>{CH.push([chK=Math.max(chK+1,Date.now()),n,t,mk]);CH=CH.slice(-20);ss('chat',JSON.stringify(CH))};
+function chStuur(t){t=t.replace(/\s+/g,' ').trim().slice(0,120);if(!t||!chKan())return false;const mk=chMk=Math.max(chMk+1,Date.now());chMijn.add(mk);
+ if(chBaas()){chBij(G?G.P.find(p=>p.h)?.n||myName():myName(),t,mk);publish()}else{chUit=[...chUit,[mk,t]].slice(-6);room.presence({ch:chUit}).catch(()=>{})}chLees();return true}
+function chLees(){ // bij iedere verandering aan tafel
+ if(!chKan()){if(CH.length||chUit.length)chWis();else chToon();return}
+ if(chBaas()){const id=hosting||G.online;let n=0;for(const q of room.peers()){const w=q.presence?.want;if(!w||w.t!==id||!str(w.cid)||!str(w.n))continue;for(const m of arr(q.presence.ch).slice(-6)){const k=num(m?.[0]),t=str(m?.[1],120).trim();if(!t||k<=(chHoor[w.cid]||0))continue;chHoor[w.cid]=k;if(CH.some(c=>c[3]===k))continue;chBij(G?.P.find(p=>p.cid===w.cid)?.n||str(w.n,12),t,k);n++}}if(n)publish()}
+ else{const t=tabs().find(t=>t.id===want);if(t)CH=arr(t.ch).slice(-20).map(m=>[num(m?.[0]),str(m?.[1],12),str(m?.[2],120),num(m?.[3])]).filter(m=>m[0]&&m[2]);const er=new Set(CH.map(m=>m[3])),o=chUit.filter(m=>!er.has(m[0]));if(o.length!==chUit.length){chUit=o;room.presence({ch:chUit}).catch(()=>{})}if(!t)return chToon()}
+ const nw=CH.filter(m=>m[0]>chGezien&&!chMijn.has(m[3]));if(CH.length)chGezien=Math.max(chGezien,CH[CH.length-1][0]);
+ if(!chVers&&nw.length&&!$('chat').open){chNieuw+=nw.length;const m=nw[nw.length-1],b=document.createElement('b');b.textContent=m[1]+': ';$('praatje').replaceChildren(b,m[2]);$('praatje').hidden=false;window.Klank?.speel('tik');clearTimeout(praatT);praatT=setTimeout(()=>$('praatje').hidden=true,6000)}chVers=false;chToon()}
+function chToon(){const kan=chKan();for(const b of document.querySelectorAll('.chatk')){b.hidden=!kan;b.querySelector('i').textContent=chNieuw||''}if(!kan)$('praatje').hidden=true;if(!$('chat').open)return;
+ const L=$('chlijst'),onder=L.scrollHeight-L.scrollTop-L.clientHeight<40,rij=[...CH.map(m=>[m[1],m[2],chMijn.has(m[3])]),...chUit.map(m=>['',m[1],true,true])];
+ L.replaceChildren(...(rij.length?rij.map(([n,t,ik,weg])=>{const d=document.createElement('div');d.className=(ik?'ik':'')+(weg?' weg':'');if(!ik){const b=document.createElement('b');b.textContent=n;d.append(b)}d.append(t);return d}):[Object.assign(document.createElement('span'),{textContent:'Nog geen berichten.'})]));if(onder)L.scrollTop=1e6}
+const chOpen=()=>{chNieuw=0;$('praatje').hidden=true;$('chat').showModal();$('chlijst').scrollTop=1e6;chToon();$('chlijst').scrollTop=1e6};
+for(const b of document.querySelectorAll('.chatk'))b.onclick=chOpen;$('praatje').onclick=chOpen;$('chdicht').onclick=$('chbeurt').onclick=()=>$('chat').close();
+$('chform').onsubmit=e=>{e.preventDefault();if(chStuur($('chin').value)){$('chin').value='';$('chlijst').scrollTop=1e6}};$('chsnel').onclick=e=>{const b=e.target.closest('button');if(b){chStuur(b.textContent);$('chlijst').scrollTop=1e6}};
+new MutationObserver(()=>$('chbeurt').hidden=!$('act').children.length).observe($('act'),{childList:true});
+
 /* ---------- reageren ---------- */
 const RE={lach:'<circle cx="20" cy="20" r="17" fill="#f3c33f"/><path d="M11 16q3-5 6 0M23 16q3-5 6 0"/><path d="M10 22q10 3 20 0-1 11-10 11t-10-11z" fill="#7d1d26"/>',mopper:'<circle cx="20" cy="20" r="17" fill="#d97a52"/><path d="M10 13l8 4M30 13l-8 4M13 30q7-7 14 0"/><circle cx="14.500" cy="20" r="1.500" fill="#24170f"/><circle cx="25.500" cy="20" r="1.500" fill="#24170f"/>',sla:'<path d="M5 33h30" stroke-width="4"/><path d="M12 28V15q0-3 3-3h11q4 0 4 4v7q0 5-5 5z" fill="#f0c39a"/><path d="M16.500 12.500v7M21 12.500v7M25.500 12.500v7M12 19h13"/><path d="M6 25l-3-3M34 25l3-3M8 8l3 3M32 8l-3 3"/>'};
 const REN={lach:'Lachen',mopper:'Mopperen',sla:'Op tafel slaan'},reI=e=>`<svg viewBox="0 0 40 40" fill="none" stroke="#24170f" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${RE[e]}</svg>`;
@@ -386,7 +413,7 @@ function toonRe(i,e){if(!RE[e]||!G.P[i])return;(G.bub||(G.bub={}))[i]={e,t:Date.
 const react=(i,e)=>{if(!G||G.client)return;G.re={k:++G.k,i,e};toonRe(i,e);publish()};
 const soms=(i,e,kans)=>{if(G&&!G.les&&!G.P[i].h&&Math.random()<kans)react(i,e)};
 let reT=0;$('reac').innerHTML=Object.keys(RE).map(e=>`<button data-e="${e}" aria-label="${REN[e]}" title="${REN[e]}">${reI(e)}</button>`).join('');
-$('reac').onclick=e=>{const b=e.target.closest('button');if(!b||!G||Date.now()-reT<1300)return;reT=Date.now();const i=humans().length===1?G.P.findIndex(mine):G.eye||0;if(G.client)room?.presence({re:{k:Date.now(),e:b.dataset.e}}).catch(()=>{});else react(i,b.dataset.e)};
+$('reac').onclick=e=>{const b=e.target.closest('button');if(!b?.dataset.e||!G||Date.now()-reT<1300)return;reT=Date.now();const i=humans().length===1?G.P.findIndex(mine):G.eye||0;if(G.client)room?.presence({re:{k:Date.now(),e:b.dataset.e}}).catch(()=>{});else react(i,b.dataset.e)};
 
 /* ---------- Zeeuwse praat: alleen de losse meldingen, nooit de regels of de vaste spreuken ---------- */
 const ZEE=[[/^Jij bent aan de beurt$/,'Jie bin an de beurt'],[/^(.+) is aan de beurt$/,'$1 is an de beurt'],[/^(.+) denkt na$/,'$1 dienkt nae'],[/^(.+) houdt\.$/,"$1 'ouwt."],[/^(.+) vraagt (.+) om te ruilen$/,'$1 vraegt $2 om te ruule'],[/^(.+) ruilt met (.+)\.$/,'$1 ruult mee $2.'],[/^(.+) krijgt de zak\.$/,'$1 kriegt de zak.'],[/^Wie trekt het hoogste stuk en krijgt de zak\?$/,"Wie trekt 't 'oogste stik en kriegt de zak?"],[/^(.+) kijkt in de zak$/,'$1 kiekt in de zak'],[/^(.+) neemt een nieuwe dop\.$/,"$1 neemt 'n nieuwe dop."],[/^(.*) betaalt\.$/,'$1 betaelt.'],[/^(.*) betalen\.$/,'$1 betaele.'],[/^(.+) is blut en gaat zwêêten\.$/,'$1 is blut en gaet zwêêten.'],
@@ -560,11 +587,11 @@ function opzet(old,online=null,who=seats){
  G.P.forEach((p,i)=>{const b=p.n;for(let q=2;G.P.some((o,j)=>j<i&&o.n.toLowerCase()===p.n.toLowerCase());q++)p.n=b.slice(0,10)+' '+q}); // twee keer dezelfde naam geeft verwarring
  if(!online)hosting=null;wakker();
  G.P.forEach(p=>{if(!Array.isArray(p.l))p.l=kijk(p)});seenRe={};panel(null,'De doppen gaan in de zak');scrollTo(0,0)}
-function home(){slaap();if(G?.client){leave();return}G=null;delete store.game;save();hosting=null;publish();$('setup').hidden=false;$('game').hidden=$('bNew').hidden=true;toon('start')}
+function home(){slaap();if(G?.client){leave();return}G=null;delete store.game;save();hosting=null;chWis();publish();$('setup').hidden=false;$('game').hidden=$('bNew').hidden=true;toon('start')}
 $('bNew').onclick=()=>{if(!G)return home();$('stoptekst').textContent=G.client?'Je gaat van tafel. De computer speelt voor je verder.':G.online?'Dan stopt het potje voor iedereen aan tafel.':G.les?'Je stopt met het proefrondje.':'Dit potje wordt niet bewaard.';open_('stop')};$('stopja').onclick=()=>{$('stop').close();home()};$('stopnee').onclick=()=>$('stop').close();
 
 /* ---------- online: alles loopt via 'presence' in de kamer van deze pagina ---------- */
-function publish(){if(!room)return;const T=G&&!G.client&&G.online?{id:G.online,n:G.P[0].n,st:'play',v:{P:G.P.map(p=>[p.n,p.c,p.z?1:0,p.out?1:0,p.cid,p.l]),hand:G.P.map((_,i)=>G.hand[i]||''),shown:[...G.shown],open:G.open,turn:G.turn,dealer:G.dealer,pot:G.pot,lose:G.lose,order:G.order,say:G.say,log:G.log,ask:G.ask,fx:G.fx||null,bliek:!!G.bliek,laatst:G.laatst??-1,win:G.win??-1,re:G.re||null,pr:G.pr||[],av:G.av||[]}}:hosting?{id:hosting,n:myName(),st:'open'}:null;
+function publish(){if(!room)return;const T=G&&!G.client&&G.online?{id:G.online,n:G.P[0].n,st:'play',v:{P:G.P.map(p=>[p.n,p.c,p.z?1:0,p.out?1:0,p.cid,p.l]),hand:G.P.map((_,i)=>G.hand[i]||''),shown:[...G.shown],open:G.open,turn:G.turn,dealer:G.dealer,pot:G.pot,lose:G.lose,order:G.order,say:G.say,log:G.log,ask:G.ask,fx:G.fx||null,bliek:!!G.bliek,laatst:G.laatst??-1,win:G.win??-1,re:G.re||null,pr:G.pr||[],av:G.av||[]},ch:CH}:hosting?{id:hosting,n:myName(),st:'open',ch:CH}:null;
  room.presence({host:T}).catch(()=>{})}
 const myName=()=>$('oname').value.trim().slice(0,12);
 const sit=()=>room?.presence({want:want?{t:want,cid:CID,n:myName(),l:store.ikl}:null,ans:null}).catch(()=>{});
@@ -612,14 +639,14 @@ $('bInst').onclick=()=>verder('inst');$('instok').onclick=()=>terug();$('terug')
 $('mensenok').onclick=()=>verder('tegen');$('start').onclick=()=>begin();$('nodigok').onclick=()=>verder('begin');
 $('wieok').onclick=()=>{if(mode==='solo')return verder('tegen');if(!named())return;
  if(mode==='gast'){const T=tabs();if(T.length)zit(T[0]);else wil=true;toon('wacht');follow();return}
- hosting=CID;store.tafel={id:hosting,t:Date.now()};save();publish();verder('nodig')};
+ hosting=CID;store.tafel={id:hosting,t:Date.now()};save();publish();chLees();verder('nodig')};
 $('oname').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('oname').blur();$('wieok').click()}};
 function vorige(){if(scherm==='start')return;if(scherm==='inst')return toon('start');if(scherm==='wacht')return leave();const L=STAP[mode],k=L.indexOf(scherm);if(scherm==='nodig'){hosting=null;delete store.tafel;save();publish()}if(k>0)toon(L[k-1]);else if(mode!=='gast')toon('start')}
 function terug(){if(duwen>0)history.back();else vorige()}
 /* de terugknop van de telefoon gaat ook een stap terug, en stopt niet zomaar het spel */
 addEventListener('popstate',()=>{if(duwen>0)duwen--;const d=document.querySelector('dialog[open]');if(d){d.close();duw();return}if(!$('setup').hidden)vorige();else if(G){duw();$('bNew').click()}});
 function named(){const ok=!!myName();$('wiefout').hidden=ok;if(!ok)$('oname').focus();return ok}
-function leave(){want='';wil=false;delete store.tafel;save();ss('want','');sit();if(hosting){hosting=null;publish()}if(G?.client){G=null;$('act').replaceChildren();$('setup').hidden=false;$('game').hidden=$('bNew').hidden=true}mode=window.GUEST?'gast':'net';toon('wie')}
+function leave(){want='';wil=false;delete store.tafel;save();ss('want','');sit();chWis();if(hosting){hosting=null;publish()}if(G?.client){G=null;$('act').replaceChildren();$('setup').hidden=false;$('game').hidden=$('bNew').hidden=true}mode=window.GUEST?'gast':'net';toon('wie')}
 $('leave').onclick=leave;$('oname').oninput=()=>{store.name=$('oname').value;$('wiefout').hidden=true;save();maakSeats()};
 $('open').onclick=()=>{if(folk().length){const l=lineup(),id=hosting;hosting=null;delete store.tafel;begin(null,id,l)}};
 async function far(i,b,top){ // vraag een speler op een andere telefoon
@@ -651,9 +678,9 @@ if(window.GUEST)mode='gast';else if(want)mode='net';toon(mode==='gast'?'wie':'st
 if(!want&&store.game?.P?.length>2)begin(store.game,store.game.online,store.game.seats||seats);
 (async()=>{let r=null;try{r=await window.claude?.use?.('room')}catch{}
  if(!r){$('net').textContent=mode==='net'?'Online spelen lukt hier niet. Open de pagina via de uitnodiging en log in bij Claude.':'';return}
- room=r;
+ room=r;try{const c=JSON.parse(ss('chat')||'[]');if(!want&&Array.isArray(c))CH=c.slice(-20)}catch{}
  /* heeft de telefoon de pagina intussen ververst, dan staat je tafel gewoon weer open */
  if(!window.GUEST&&!G&&!want&&store.tafel?.id&&Date.now()-store.tafel.t<72e5){hosting=store.tafel.id;mode='net';toon('nodig')}else if(store.tafel){delete store.tafel;save()}if(want)sit();publish();lobby();
- r.onPeers(()=>{lobby();hoorRe();follow()},()=>{room=null;$('net').textContent='De verbinding is weggevallen. Laad de pagina opnieuw.'})})();
+ r.onPeers(()=>{lobby();hoorRe();follow();chLees()},()=>{room=null;$('net').textContent='De verbinding is weggevallen. Laad de pagina opnieuw.'})})();
 }</script>
 </body></html>

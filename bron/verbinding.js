@@ -24,7 +24,7 @@ function ruil(f,hun,zend){const r=R();if(!r||typeof hun!=='string')return;const 
 const obj=x=>x&&typeof x==='object'?x:null;
 function vanGast(m,c){if(guest||!obj(m)||typeof m.g!=='string'||!/^[a-z0-9]{12}$/.test(m.g))return;if(m.rl){if(far.get(m.g)?.presence.want)R()?.neem(m.rl);return}let f=far.get(m.g);if(!f){if(far.size>30)return;f={peer:m.g,presence:{},n:0,rtc:null,rtcT:0};far.set(m.g,f)}
  f.t=Date.now();if(c){f.rtc=c;f.rtcT=f.t}if(m.weg){far.delete(m.g);fire();return}
- if(Number(m.n)>f.n){f.n=Number(m.n);const d=obj(m.d)||{},n={want:obj(d.want),ans:obj(d.ans),re:obj(d.re)},ch=JSON.stringify(n)!==JSON.stringify(f.presence);f.presence=n;if(ch)fire()}
+ if(Number(m.n)>f.n){f.n=Number(m.n);const d=obj(m.d)||{},n={want:obj(d.want),ans:obj(d.ans),re:obj(d.re),ch:Array.isArray(d.ch)?d.ch:null},ch=JSON.stringify(n)!==JSON.stringify(f.presence);f.presence=n;if(ch)fire()}
  stuurGast(f);if(f.presence.want)ruil(f,m.r,x=>naarGast(f,x))}
 function vanBaas(m,rtc){if(!guest||!obj(m))return;gehoord=Date.now();if(rtc)gehoordRtc=gehoord;if(m.rl){if(me.want)R()?.neem(m.rl);return}if(me.want)ruil(baasRuil,m.r,x=>naarBaas({g:GID,...x}));if(Number(m.n)<=bossNr)return;bossNr=Number(m.n);const h=obj(m.h),j=JSON.stringify(h);if(j!==gezien||!boss.presence.contact){gezien=j;boss.presence={host:h,contact:true};fire()}status()}
 
@@ -32,7 +32,7 @@ function vanBaas(m,rtc){if(!guest||!obj(m))return;gehoord=Date.now();if(rtc)geho
 const rtcGoed=f=>f.rtc?.open&&Date.now()-f.rtcT<8000;
 function stuurGast(f){naarGast(f,{n:volg(),h:mask(f.presence.want?.cid),r:R()?.merk()})}
 function naarGast(f,m){if(rtcGoed(f)){try{f.rtc.send(m);return}catch{}}relais('g/'+f.peer,m)}
-function stuurBaas(extra){const m={g:GID,n:volg(),d:{want:me.want||null,ans:me.ans||null,re:me.re||null},r:R()?.merk(),...extra};naarBaas(m)}
+function stuurBaas(extra){const m={g:GID,n:volg(),d:{want:me.want||null,ans:me.ans||null,re:me.re||null,ch:me.ch||null},r:R()?.merk(),...extra};naarBaas(m)}
 function naarBaas(m){let ok=false;if(up?.open)try{up.send(m);ok=Date.now()-gehoordRtc<8000}catch{}if(!ok)relais('h',m)}
 let wacht=0;const push=()=>{if(wacht)return;wacht=setTimeout(()=>{wacht=0;if(guest)stuurBaas();else far.forEach(stuurGast)},guest?0:45)};
 
