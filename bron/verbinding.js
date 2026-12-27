@@ -3,7 +3,7 @@
    Route 1: rechtstreeks van telefoon naar telefoon (WebRTC, via PeerJS).
    Route 2: via openbare doorgeefservers (MQTT), versleuteld met de code uit de uitnodiging. Werkt ook als een netwerk route 1 blokkeert.
    Beide routes lopen tegelijk; volgnummers zorgen dat een oud bericht nooit een nieuwer overschrijft. */
-const PRE='slabberjanspel-',$=i=>document.getElementById(i),OPT={},SERVERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io/mqtt'];
+const PRE='slabberjanspel-',$=i=>document.getElementById(i),OPT={},SERVERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://public.cloud.shiftr.io/'];
 const NS=window.SJ_NS=((new URLSearchParams(location.search).get('speler')||'').match(/^[a-z0-9]{1,8}$/)||[''])[0]; // ?speler=2: tweede speler in dezelfde browser, om te testen
 const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}},ALF='abcdefghijkmnpqrstuvwxyz23456789',willek=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>ALF[x%32]).join('');
 const hash=(location.hash.match(/^#tafel-([a-z0-9]{8,16})$/)||[])[1];
@@ -47,7 +47,8 @@ const tekst=t=>{const b=enc.encode(t);return[b.length>>8,b.length&255,...b]};
 const pakket=(kop,...delen)=>{let n=0;delen.forEach(d=>n+=d.length);const l=[];let x=n;do{let b=x%128;x=Math.floor(x/128);l.push(x?b|128:b)}while(x);const o=new Uint8Array(1+l.length+n);o[0]=kop;o.set(l,1);let i=1+l.length;for(const d of delen){o.set(d,i);i+=d.length}return o};
 class Lijn{constructor(url){this.url=url;this.op=false;this.pauze=1500;this.open()}
  open(){let w;try{w=this.ws=new WebSocket(this.url,'mqtt')}catch{return}w.binaryType='arraybuffer';let buf=new Uint8Array(0);this.t=Date.now();
-  w.onopen=()=>w.send(pakket(0x10,tekst('MQTT'),[4,2,0,40],tekst('sj'+willek(14))));
+  const open=this.url.includes('shiftr'); // openbare proefserver, vraagt de voor iedereen gelijke naam 'public'
+  w.onopen=()=>w.send(pakket(0x10,tekst('MQTT'),[4,open?0xC2:2,0,40],tekst('sj'+willek(14)),...(open?[tekst('public'),tekst('public')]:[])));
   w.onmessage=e=>{this.t=Date.now();const a=new Uint8Array(e.data),b=new Uint8Array(buf.length+a.length);b.set(buf);b.set(a,buf.length);buf=b;
    for(;;){if(buf.length<2)return;let n=0,m=1,i=1,q;do{if(i>=buf.length)return;q=buf[i++];n+=(q&127)*m;m*=128}while(q&128&&i<5);if(buf.length<i+n)return;const kop=buf[0],lijf=buf.slice(i,i+n);buf=buf.slice(i+n);
     if(kop>>4===2){if(lijf[1])return w.close();w.send(pakket(0x82,[0,1],tekst(onder+(guest?'g/'+GID:'h')),[0]))}
