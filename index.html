@@ -73,7 +73,7 @@ label{display:grid;gap:4px;font-weight:700}
 <button data-m="les"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500Q8.500 4 4 5v13.500q4.500-1 8 1.500 3.500-2.500 8-1.500V5q-4.500-1-8 1.500zM12 6.500V20"/></svg><span><b>Leer het spel</b>Proefrondje met uitleg, 2 minuten</span></button>
 </div>
 <button class="quiet" id="bInst">Instellingen</button>
-<p id="versie">Versie 27 december 2026, 11:59</p>
+<p id="versie">Versie 27 december 2026, 13:09</p>
 </section>
 
 <section class="sch" data-s="wie" hidden>
@@ -219,10 +219,10 @@ dialog button{width:100%;margin-top:16px;background:var(--blue);color:#fff}
 <div id="tabs" role="tablist"><button role="tab" data-t="avond" aria-controls="t-avond">Vanavond</button><button role="tab" data-t="rang" aria-controls="t-rang">Ranglijst</button><button role="tab" data-t="prijs" aria-controls="t-prijs">Prestaties</button></div>
 <div id="t-avond" role="tabpanel"><h2>Stand van de avond</h2><div id="standlijst"></div><button id="avondweg" class="licht">Begin een nieuwe avond</button></div>
 <div id="t-rang" role="tabpanel"><h2>Ranglijst</h2><div id="totaal"></div><p id="rangnoot"></p><div id="rangsoort" role="group" aria-label="Volgorde"><button data-s="w">Gewonnen</button><button data-s="k">Winstkans</button><button data-s="t">Speeltijd</button></div><ol id="rang"></ol>
-<div id="mee"><label>Jouw naam op de ranglijst<input id="rnaam" maxlength="12" autocomplete="off"></label><label class="vink"><input type="checkbox" id="rmee"><span>Zet mijn naam erbij</span></label><p>Zonder naam tel je anoniem mee. Bewaard worden alleen je potten, je speeltijd en de naam die je zelf kiest.</p></div></div>
+<div id="mee"><label>Jouw naam op de ranglijst<input id="rnaam" maxlength="12" autocomplete="off"></label><label class="vink"><input type="checkbox" id="rmee"><span>Zet mijn naam erbij</span></label><p>Zonder naam tel je anoniem mee. Gedeeld worden alleen je potten, je speeltijd en de naam die je zelf kiest.</p></div></div>
 <div id="t-prijs" role="tabpanel"><h2>Prestaties</h2><div id="prijzen"></div></div>
 <button id="standdicht">Sluiten</button></dialog>
-<dialog id="vraag" aria-label="Meedoen met de ranglijst"><h2>Op de ranglijst?</h2><p>Je eerste potje zit erop. Wil je met je naam op de ranglijst? Iedereen die het spel opent, kan die zien.</p><label>Naam of bijnaam<input id="vnaam" maxlength="12" autocomplete="off"></label><div class="twee"><button id="vnee" class="licht">Liever anoniem</button><button id="vja">Zet me erop</button></div></dialog>
+<dialog id="vraag" aria-label="Meedoen met de ranglijst"><h2>Op de ranglijst?</h2><p>Je eerste potje zit erop. Wil je met je naam op de ranglijst? Spelers met wie je speelt zien die, en hun medespelers later ook.</p><label>Naam of bijnaam<input id="vnaam" maxlength="12" autocomplete="off"></label><div class="twee"><button id="vnee" class="licht">Liever anoniem</button><button id="vja">Zet me erop</button></div></dialog>
 <dialog id="stop" aria-label="Stoppen"><h2>Wil je stoppen?</h2><p id="stoptekst"></p><div class="twee"><button id="stopja" class="licht">Ja, stoppen</button><button id="stopnee">Doorspelen</button></div></dialog>
 <dialog id="pop" aria-label="Kies je pop"><div id="popview"></div><div id="popkeus"></div><div class="twee"><button id="popgok" class="licht">Verras me</button><button id="popklaar">Klaar</button></div></dialog>
 <dialog id="blad" aria-label="Het oude regelblad"><div id="bladrol"><img id="bladimg" alt="Getypt vel met de spelregels van het Slabberjanspel, met de pen verbeterde nummers en tekeningen van de figuren onderaan"></div><div class="twee"><button id="bladgroot" class="licht">Groter</button><button id="bladdicht">Sluiten</button></div></dialog>
@@ -601,18 +601,24 @@ const fire=()=>hs.forEach(h=>h({})),net=t=>{const e=$('net');if(e.textContent!==
 const mask=cid=>{const h=me.host;if(!h?.v)return h||null;const v=h.v; // een gast krijgt alleen de doppen die hij mag zien
  return{...h,v:{...v,P:v.P.map(p=>[p[0],p[1],p[2],p[3],p[4]===cid?cid:p[4]?'x':'',p[5]]),hand:v.hand.map((s,i)=>!s?'':v.open||v.shown.includes(i)||(cid&&v.P[i][4]===cid)?s:'?')}}};
 
+/* ---------- scores uitwisselen: ieder bericht draagt een kenmerk van de eigen lijst; verschilt dat, dan gaat de hele lijst over ---------- */
+const R=()=>window.SJ_RUIL,baasRuil={};
+function ruil(f,hun,zend){const r=R();if(!r||typeof hun!=='string')return;const mijn=r.merk(),nu=Date.now();if(hun===mijn||nu-(f.ruilT||0)<4000)return;const k=mijn+'/'+hun;if(f.ruilK!==k){f.ruilK=k;f.ruilN=0}if(++f.ruilN>3)return;f.ruilT=nu;const l=r.lijst();for(let i=0;i<l.length;i+=80)zend({rl:l.slice(i,i+80)})}
+
 /* ---------- ontvangen ---------- */
 const obj=x=>x&&typeof x==='object'?x:null;
-function vanGast(m,c){if(guest||!obj(m)||typeof m.g!=='string'||!/^[a-z0-9]{12}$/.test(m.g))return;let f=far.get(m.g);if(!f){if(far.size>30)return;f={peer:m.g,presence:{},n:0,rtc:null,rtcT:0};far.set(m.g,f)}
+function vanGast(m,c){if(guest||!obj(m)||typeof m.g!=='string'||!/^[a-z0-9]{12}$/.test(m.g))return;if(m.rl){if(far.get(m.g)?.presence.want)R()?.neem(m.rl);return}let f=far.get(m.g);if(!f){if(far.size>30)return;f={peer:m.g,presence:{},n:0,rtc:null,rtcT:0};far.set(m.g,f)}
  f.t=Date.now();if(c){f.rtc=c;f.rtcT=f.t}if(m.weg){far.delete(m.g);fire();return}
  if(Number(m.n)>f.n){f.n=Number(m.n);const d=obj(m.d)||{},n={want:obj(d.want),ans:obj(d.ans),re:obj(d.re)},ch=JSON.stringify(n)!==JSON.stringify(f.presence);f.presence=n;if(ch)fire()}
- stuurGast(f)}
-function vanBaas(m,rtc){if(!guest||!obj(m))return;gehoord=Date.now();if(rtc)gehoordRtc=gehoord;if(Number(m.n)<=bossNr)return;bossNr=Number(m.n);const h=obj(m.h),j=JSON.stringify(h);if(j!==gezien||!boss.presence.contact){gezien=j;boss.presence={host:h,contact:true};fire()}status()}
+ stuurGast(f);if(f.presence.want)ruil(f,m.r,x=>naarGast(f,x))}
+function vanBaas(m,rtc){if(!guest||!obj(m))return;gehoord=Date.now();if(rtc)gehoordRtc=gehoord;if(m.rl){if(me.want)R()?.neem(m.rl);return}if(me.want)ruil(baasRuil,m.r,x=>naarBaas({g:GID,...x}));if(Number(m.n)<=bossNr)return;bossNr=Number(m.n);const h=obj(m.h),j=JSON.stringify(h);if(j!==gezien||!boss.presence.contact){gezien=j;boss.presence={host:h,contact:true};fire()}status()}
 
 /* ---------- versturen ---------- */
 const rtcGoed=f=>f.rtc?.open&&Date.now()-f.rtcT<8000;
-function stuurGast(f){const m={n:volg(),h:mask(f.presence.want?.cid)};if(rtcGoed(f)){try{f.rtc.send(m);return}catch{}}relais('g/'+f.peer,m)}
-function stuurBaas(extra){const m={g:GID,n:volg(),d:{want:me.want||null,ans:me.ans||null,re:me.re||null},...extra};let ok=false;if(up?.open)try{up.send(m);ok=Date.now()-gehoordRtc<8000}catch{}if(!ok)relais('h',m)}
+function stuurGast(f){naarGast(f,{n:volg(),h:mask(f.presence.want?.cid),r:R()?.merk()})}
+function naarGast(f,m){if(rtcGoed(f)){try{f.rtc.send(m);return}catch{}}relais('g/'+f.peer,m)}
+function stuurBaas(extra){const m={g:GID,n:volg(),d:{want:me.want||null,ans:me.ans||null,re:me.re||null},r:R()?.merk(),...extra};naarBaas(m)}
+function naarBaas(m){let ok=false;if(up?.open)try{up.send(m);ok=Date.now()-gehoordRtc<8000}catch{}if(!ok)relais('h',m)}
 let wacht=0;const push=()=>{if(wacht)return;wacht=setTimeout(()=>{wacht=0;if(guest)stuurBaas();else far.forEach(stuurGast)},guest?0:45)};
 
 /* ---------- route 1: PeerJS ---------- */
@@ -777,17 +783,28 @@ const nieuwId=()=>[...crypto.getRandomValues(new Uint8Array(20))].map(x=>'abcdef
 const heel=x=>Number.isFinite(x)&&x>0?Math.floor(x):0;
 const rec=r=>({id:/^[a-z0-9]{20}$/.test(r?.id)?r.id:nieuwId(),n:typeof r?.n==='string'?r.n.slice(0,12):'',p:heel(r?.p),w:heel(r?.w),t:heel(r?.t),g:heel(r?.g)});
 store.ik=rec(store.ik);if(!store.mede||typeof store.mede!=='object')store.mede={};save();
+/* scores uitwisselen: telefoons die samen aan tafel zitten, geven elkaar alles wat ze weten, ook over spelers van eerdere tafels.
+   Tellingen lopen alleen op, dus de hoogste is de nieuwste. Voor de naam geldt de laatste keuze van de speler zelf (v). */
+const RUIL=!!window.SJ_NET,schoon=x=>{if(!Array.isArray(x)||!/^[a-z0-9]{20}$/.test(x[0]))return null;const v=heel(x[2]),p=Math.min(99999,heel(x[3]));return !p||v>Date.now()/1000+86400?null:[x[0],typeof x[1]==='string'?x[1].slice(0,12):'',v,p,Math.min(p,heel(x[4])),Math.min(p*36000,heel(x[5])),Math.min(p,heel(x[6]))]};
+if(!Array.isArray(store.bekend))store.bekend=[];
+let bekend=new Map(store.bekend.map(schoon).filter(Boolean).map(x=>[x[0],x])),kopie=[],ruilLijst=[],merk='';
+const eigenIds=()=>new Set([store.ik,...Object.values(store.mede)].map(r=>r.id));
+const ruilKlaar=()=>{const m=eigenIds();ruilLijst=[...kopie,...[...bekend.values()].filter(x=>!m.has(x[0]))].sort((a,b)=>b[3]-a[3]||(a[0]<b[0]?-1:1)).slice(0,500);const t=JSON.stringify(ruilLijst);let a=2166136261,b=5381;for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,16777619);b=Math.imul(b,33)^c}merk=(a>>>0).toString(36)+(b>>>0).toString(36)};
+const eigenKlaar=()=>{kopie=[store.ik,...Object.values(store.mede)].map(r=>schoon([r.id,store.mee?r.n:'',store.naamV|0,r.p,r.w,r.t,r.g])).filter(Boolean);ruilKlaar()};
+const neem=l=>{if(!Array.isArray(l))return;const m=eigenIds();let nieuw=false;for(const y of l.slice(0,100)){const x=schoon(y);if(!x||m.has(x[0]))continue;const o=bekend.get(x[0]);let u=x;if(o){const nm=x[2]>o[2]||x[2]===o[2]&&x[1]>o[1]?x:o;u=[x[0],nm[1],nm[2],...[3,4,5,6].map(i=>Math.max(x[i],o[i]))]}if(JSON.stringify(u)!==JSON.stringify(o)){bekend.set(x[0],u);nieuw=true}}
+ if(!nieuw)return;ruilKlaar();bekend=new Map(ruilLijst.filter(x=>!m.has(x[0])).map(x=>[x[0],x]));store.bekend=[...bekend.values()];save();if($('stand').open&&!$('t-rang').hidden)toonRang()};
+if(RUIL)window.SJ_RUIL={lijst:()=>ruilLijst,merk:()=>merk,neem};
 /* wie zit er achter dit toestel? bij doorgeven krijgt iedere naam een eigen telling */
 const wieRec=p=>{const n=p.n.trim(),k=n.toLowerCase();if(humans().length===1||k==='jij'||k===store.ik.n.toLowerCase())return store.ik;const m=store.mede['_'+k]=rec(store.mede['_'+k]);m.n=n;return m};
 const stuur=async r=>{if(!DB||(r.p<1&&r.t<60))return;const b={p:r.p,w:r.w,t:r.t,g:r.g};if(store.mee&&r.n)b.n=r.n;try{await fetch(`${DB}/spelers/${r.id}.json?print=silent`,{method:'PUT',body:JSON.stringify(b),keepalive:true})}catch{}};
 const potKlaar=()=>{const h=humans();if(!h.length||G.les)return;let eerst=true;for(const p of h){const r=wieRec(p);r.p++;if(G.P[G.win]===p)r.w++;if(eerst&&!G.client){r.g++;eerst=false}save();stuur(r)}
- if(DB&&!store.gevraagd&&!store.mee)setTimeout(()=>{if(document.querySelector('dialog[open]'))return;store.gevraagd=true;save();$('vnaam').value=store.ik.n||(h[0].n==='Jij'?'':h[0].n);open_('vraag')},3800)};
+ eigenKlaar();if((DB||RUIL&&G.online||RUIL&&G.client)&&!store.gevraagd&&!store.mee)setTimeout(()=>{if(document.querySelector('dialog[open]'))return;store.gevraagd=true;save();$('vnaam').value=store.ik.n||(h[0].n==='Jij'?'':h[0].n);open_('vraag')},3800)};
 let bezigT=Date.now(),tikT=0;for(const e of['pointerdown','keydown'])addEventListener(e,()=>bezigT=Date.now(),{passive:true,capture:true});
 setInterval(()=>{if(!G||G.les||document.hidden||Date.now()-bezigT>240000)return;const h=humans();if(!h.length)return;h.forEach(p=>wieRec(p).t++);if(++tikT%15===0)save();if(tikT%180===0)h.forEach(p=>stuur(wieRec(p)))},1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G){save();humans().forEach(p=>stuur(wieRec(p)))}});
-const zetNaam=(n,mee)=>{store.ik.n=n.trim().slice(0,12);store.mee=mee&&!!store.ik.n;store.gevraagd=true;save();stuur(store.ik);Object.values(store.mede).forEach(stuur)};
+const zetNaam=(n,mee)=>{store.ik.n=n.trim().slice(0,12);store.mee=mee&&!!store.ik.n;store.gevraagd=true;store.naamV=Math.max((store.naamV|0)+1,Math.floor(Date.now()/1000));save();eigenKlaar();stuur(store.ik);Object.values(store.mede).forEach(stuur)};
 $('vja').onclick=()=>{if(!$('vnaam').value.trim()){$('vnaam').focus();return}zetNaam($('vnaam').value,true);$('vraag').close()};$('vnee').onclick=()=>$('vraag').close();
-$('rnaam').value=store.ik.n;$('rmee').checked=store.mee===true;
+eigenKlaar();$('rnaam').value=store.ik.n;$('rmee').checked=store.mee===true;
 $('rnaam').onchange=$('rmee').onchange=async()=>{if($('rmee').checked&&!$('rnaam').value.trim()){$('rmee').checked=false;$('rnaam').focus()}zetNaam($('rnaam').value,$('rmee').checked);await new Promise(r=>setTimeout(r,500));toonRang()};
 const duur=t=>t<60?'0 min':t<3600?Math.floor(t/60)+' min':`${Math.floor(t/3600)} u ${Math.floor(t%3600/60)} min`,kort=t=>t<3600?Math.floor(t/60)+' min':Math.round(t/3600)+' uur';
 const TITEL=[[100,'Ruiter te paard'],[40,'Vogelaar'],[15,'Herbergier'],[5,'Zakhouder'],[1,'Dopdraaier'],[0,'Nieuwkomer']],titel=w=>TITEL.find(q=>w>=q[0])[1];
@@ -796,8 +813,8 @@ const eigen=()=>[store.ik,...Object.values(store.mede)].filter(r=>r.p>0||r.t>=60
 async function toonRang(){const nr=++lijstT;$('rnaam').value=store.ik.n;$('rmee').checked=store.mee===true;const mij=new Set(eigen().map(r=>r.id));let l=null,fout=false;
  if(DB){if(!lijstD)$('rangnoot').textContent='Ranglijst ophalen…';try{const a=new AbortController,x=setTimeout(()=>a.abort(),9000),q=await fetch(DB+'/spelers.json',{signal:a.signal,cache:'no-store'});clearTimeout(x);if(!q.ok)throw 0;const j=await q.json();l=Object.entries(j||{}).filter(([k,v])=>/^[a-z0-9]{20}$/.test(k)&&v&&typeof v==='object').map(([id,v])=>rec({...v,id}));
    const op=new Map(l.map(r=>[r.id,r]));eigen().forEach(e=>{const r=op.get(e.id);if(!r)l.push({...e,n:store.mee?e.n:''});else{r.p=Math.max(r.p,e.p);r.w=Math.max(r.w,e.w);r.t=Math.max(r.t,e.t);r.g=Math.max(r.g,e.g)}})}catch{fout=true}}
- if(nr!==lijstT)return;if(l)lijstD=l;else l=lijstD||eigen().map(r=>({...r}));
- $('rangnoot').textContent=!DB?'Dit zijn de tellingen van dit toestel.':fout?'De gedeelde ranglijst is nu niet bereikbaar.':'';$('rangnoot').hidden=!$('rangnoot').textContent;$('mee').hidden=!DB;
+ if(nr!==lijstT)return;if(l)lijstD=l;else l=lijstD||[...eigen().map(r=>({...r})),...[...bekend.values()].filter(x=>!eigenIds().has(x[0])).map(([id,n,,p,w,t,g])=>({id,n,p,w,t,g}))];
+ $('rangnoot').textContent=!DB?RUIL?'Speel je samen op eigen telefoons, dan wisselen die alle scores uit. Zo groeit deze lijst vanzelf.':'Dit zijn de tellingen van dit toestel.':fout?'De gedeelde ranglijst is nu niet bereikbaar.':'';$('rangnoot').hidden=!$('rangnoot').textContent;$('mee').hidden=!DB&&!RUIL;
  const som=k=>l.reduce((a,r)=>a+r[k],0),pot=som('g');$('totaal').innerHTML=[[l.length.toLocaleString('nl'),l.length===1?'speler':'spelers'],[pot.toLocaleString('nl'),pot===1?'potje':'potjes'],[kort(som('t')),'gespeeld']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
  for(const b of $('rangsoort').children)b.setAttribute('aria-pressed',b.dataset.s===soort);
  const w=r=>soort==='w'?r.w:soort==='t'?r.t:r.p?r.w/r.p:0,rij=l.filter(r=>soort!=='k'||r.p>=5).sort((a,b)=>w(b)-w(a)||b.w-a.w||a.p-b.p||b.t-a.t),mx=Math.max(1e-9,...rij.map(w));

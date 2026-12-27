@@ -16,18 +16,24 @@ const fire=()=>hs.forEach(h=>h({})),net=t=>{const e=$('net');if(e.textContent!==
 const mask=cid=>{const h=me.host;if(!h?.v)return h||null;const v=h.v; // een gast krijgt alleen de doppen die hij mag zien
  return{...h,v:{...v,P:v.P.map(p=>[p[0],p[1],p[2],p[3],p[4]===cid?cid:p[4]?'x':'',p[5]]),hand:v.hand.map((s,i)=>!s?'':v.open||v.shown.includes(i)||(cid&&v.P[i][4]===cid)?s:'?')}}};
 
+/* ---------- scores uitwisselen: ieder bericht draagt een kenmerk van de eigen lijst; verschilt dat, dan gaat de hele lijst over ---------- */
+const R=()=>window.SJ_RUIL,baasRuil={};
+function ruil(f,hun,zend){const r=R();if(!r||typeof hun!=='string')return;const mijn=r.merk(),nu=Date.now();if(hun===mijn||nu-(f.ruilT||0)<4000)return;const k=mijn+'/'+hun;if(f.ruilK!==k){f.ruilK=k;f.ruilN=0}if(++f.ruilN>3)return;f.ruilT=nu;const l=r.lijst();for(let i=0;i<l.length;i+=80)zend({rl:l.slice(i,i+80)})}
+
 /* ---------- ontvangen ---------- */
 const obj=x=>x&&typeof x==='object'?x:null;
-function vanGast(m,c){if(guest||!obj(m)||typeof m.g!=='string'||!/^[a-z0-9]{12}$/.test(m.g))return;let f=far.get(m.g);if(!f){if(far.size>30)return;f={peer:m.g,presence:{},n:0,rtc:null,rtcT:0};far.set(m.g,f)}
+function vanGast(m,c){if(guest||!obj(m)||typeof m.g!=='string'||!/^[a-z0-9]{12}$/.test(m.g))return;if(m.rl){if(far.get(m.g)?.presence.want)R()?.neem(m.rl);return}let f=far.get(m.g);if(!f){if(far.size>30)return;f={peer:m.g,presence:{},n:0,rtc:null,rtcT:0};far.set(m.g,f)}
  f.t=Date.now();if(c){f.rtc=c;f.rtcT=f.t}if(m.weg){far.delete(m.g);fire();return}
  if(Number(m.n)>f.n){f.n=Number(m.n);const d=obj(m.d)||{},n={want:obj(d.want),ans:obj(d.ans),re:obj(d.re)},ch=JSON.stringify(n)!==JSON.stringify(f.presence);f.presence=n;if(ch)fire()}
- stuurGast(f)}
-function vanBaas(m,rtc){if(!guest||!obj(m))return;gehoord=Date.now();if(rtc)gehoordRtc=gehoord;if(Number(m.n)<=bossNr)return;bossNr=Number(m.n);const h=obj(m.h),j=JSON.stringify(h);if(j!==gezien||!boss.presence.contact){gezien=j;boss.presence={host:h,contact:true};fire()}status()}
+ stuurGast(f);if(f.presence.want)ruil(f,m.r,x=>naarGast(f,x))}
+function vanBaas(m,rtc){if(!guest||!obj(m))return;gehoord=Date.now();if(rtc)gehoordRtc=gehoord;if(m.rl){if(me.want)R()?.neem(m.rl);return}if(me.want)ruil(baasRuil,m.r,x=>naarBaas({g:GID,...x}));if(Number(m.n)<=bossNr)return;bossNr=Number(m.n);const h=obj(m.h),j=JSON.stringify(h);if(j!==gezien||!boss.presence.contact){gezien=j;boss.presence={host:h,contact:true};fire()}status()}
 
 /* ---------- versturen ---------- */
 const rtcGoed=f=>f.rtc?.open&&Date.now()-f.rtcT<8000;
-function stuurGast(f){const m={n:volg(),h:mask(f.presence.want?.cid)};if(rtcGoed(f)){try{f.rtc.send(m);return}catch{}}relais('g/'+f.peer,m)}
-function stuurBaas(extra){const m={g:GID,n:volg(),d:{want:me.want||null,ans:me.ans||null,re:me.re||null},...extra};let ok=false;if(up?.open)try{up.send(m);ok=Date.now()-gehoordRtc<8000}catch{}if(!ok)relais('h',m)}
+function stuurGast(f){naarGast(f,{n:volg(),h:mask(f.presence.want?.cid),r:R()?.merk()})}
+function naarGast(f,m){if(rtcGoed(f)){try{f.rtc.send(m);return}catch{}}relais('g/'+f.peer,m)}
+function stuurBaas(extra){const m={g:GID,n:volg(),d:{want:me.want||null,ans:me.ans||null,re:me.re||null},r:R()?.merk(),...extra};naarBaas(m)}
+function naarBaas(m){let ok=false;if(up?.open)try{up.send(m);ok=Date.now()-gehoordRtc<8000}catch{}if(!ok)relais('h',m)}
 let wacht=0;const push=()=>{if(wacht)return;wacht=setTimeout(()=>{wacht=0;if(guest)stuurBaas();else far.forEach(stuurGast)},guest?0:45)};
 
 /* ---------- route 1: PeerJS ---------- */
