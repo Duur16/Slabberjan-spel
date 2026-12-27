@@ -45,7 +45,7 @@ header h1{flex:1;font-size:clamp(20px,5.6vw,34px);white-space:nowrap}header butt
 .sch{display:grid;gap:12px}.sch h2{font-size:clamp(25px,7vw,32px)}.sch h3{margin:6px 0 0;font-size:18px;font-weight:800}
 #stapkop{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}#stapkop button{display:flex;align-items:center;gap:4px;padding:4px 14px 4px 8px;min-height:44px}#stapkop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}#staptekst{font-weight:700;color:#cfe0ef}
 #keus{display:grid;gap:10px}#keus button{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 14px;min-height:66px;font-weight:500;line-height:1.2;border-radius:16px}#keus button:first-child{background:var(--brass)}#keus b{display:block;font-size:19px;font-weight:800}#keus svg{width:36px;height:36px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.groot{width:100%;font-size:20px;min-height:58px;margin-top:4px}.sch>.groot{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3;box-shadow:0 0 0 7px #0d2c4d,0 -14px 16px 4px #0d2c4d}.sch>.groot:disabled{opacity:1;background:#5d6573;color:#e8e2d2}#wiefout{color:#ffd27a;font-weight:700}
+.groot{width:100%;font-size:20px;min-height:58px;margin-top:4px}.sch>.groot{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:3;margin-top:12px;box-shadow:0 0 0 8px #0d2c4d}.sch>.groot:disabled{opacity:1;background:#5d6573;color:#e8e2d2}#wiefout{color:#ffd27a;font-weight:700}
 .teller{display:flex;align-items:center;justify-content:center;gap:22px}.teller button{width:62px;height:62px;border-radius:50%;font-size:32px;line-height:1;padding:0 0 4px}.teller output{font:400 54px/1 "Chelsea Market",Georgia,serif;min-width:1.2em;text-align:center}.teller.klein{gap:8px}.teller.klein button{width:44px;height:44px;min-height:44px;font-size:24px}.teller.klein output{font-size:26px}
 .rij{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
 .lijst{list-style:none;margin:0;padding:0;display:grid;gap:5px}.lijst li{background:#ffffff14;border-radius:11px;padding:8px 13px;line-height:1.25}.lijst b{font-weight:800}.lijst .leeg{background:none;box-shadow:inset 0 0 0 1.5px #f6e7c455;color:#cfe0ef}
@@ -73,7 +73,7 @@ label{display:grid;gap:4px;font-weight:700}
 <button data-m="les"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500Q8.500 4 4 5v13.500q4.500-1 8 1.500 3.500-2.500 8-1.500V5q-4.500-1-8 1.500zM12 6.500V20"/></svg><span><b>Leer het spel</b>Proefrondje met uitleg, 2 minuten</span></button>
 </div>
 <button class="quiet" id="bInst">Instellingen</button>
-<p id="versie">Versie 27 december 2026, 11:48</p>
+<p id="versie">Versie 27 december 2026, 11:52</p>
 </section>
 
 <section class="sch" data-s="wie" hidden>
@@ -101,7 +101,7 @@ label{display:grid;gap:4px;font-weight:700}
 
 <section class="sch" data-s="nodig" hidden>
 <h2>Nodig de anderen uit</h2>
-<ol class="stappen"><li>Tik op de gele knop en kies bijvoorbeeld WhatsApp.</li><li>Verstuur het bericht en kom terug naar dit scherm.</li><li>Zie je iedereen hieronder staan? Tik dan op verder.</li></ol>
+<ol class="stappen"><li id="inv1">Tik op de gele knop en kies bijvoorbeeld WhatsApp.</li><li>Verstuur het bericht en kom terug naar dit scherm.</li><li>Zie je iedereen hieronder staan? Tik dan op verder.</li></ol>
 <div id="inv"><button id="share" class="go groot">Stuur de uitnodiging</button><input id="link" readonly aria-label="Uitnodigingslink"></div>
 <h3 id="binnenkop"></h3><ul class="lijst" id="guests"></ul>
 <button class="go groot" id="nodigok"></button>
@@ -588,7 +588,7 @@ window.makeTable=function(faceSvg,blad){
    Route 1: rechtstreeks van telefoon naar telefoon (WebRTC, via PeerJS).
    Route 2: via openbare doorgeefservers (MQTT), versleuteld met de code uit de uitnodiging. Werkt ook als een netwerk route 1 blokkeert.
    Beide routes lopen tegelijk; volgnummers zorgen dat een oud bericht nooit een nieuwer overschrijft. */
-const PRE='slabberjanspel-',$=i=>document.getElementById(i),OPT={},SERVERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const PRE='slabberjanspel-',$=i=>document.getElementById(i),OPT={},SERVERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io/mqtt'];
 const NS=window.SJ_NS=((new URLSearchParams(location.search).get('speler')||'').match(/^[a-z0-9]{1,8}$/)||[''])[0]; // ?speler=2: tweede speler in dezelfde browser, om te testen
 const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}},ALF='abcdefghijkmnpqrstuvwxyz23456789',willek=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>ALF[x%32]).join('');
 const hash=(location.hash.match(/^#tafel-([a-z0-9]{8,16})$/)||[])[1];
@@ -647,9 +647,10 @@ async function open_(b){try{const m=JSON.parse(dec.decode(await crypto.subtle.de
 klaar.then(()=>{lijnen=SERVERS.map(u=>new Lijn(u))}).catch(()=>{});
 
 /* ---------- hartslag en melding ---------- */
+const stand=()=>'Verbindingscode: '+(peer?.open?'A':'a')+((guest?up?.open:[...far.values()].some(rtcGoed))?'B':'b')+lijnen.map(l=>l.op?1:0).join('')+(guest?'':' G'+far.size),TOON=/[?&]net\b/.test(location.search);
 function status(){const nu=Date.now();
- if(guest)net(nu-gehoord<11000?'':nu-geboren<9000?'Verbinden met de tafel…':'Nog geen contact. Vraag of degene die je uitnodigde het spel op zijn scherm open heeft staan. We blijven proberen.');
- else net(lijnen.some(l=>l.op)||peer?.open?'':nu-geboren<9000?'':'Geen verbinding met internet. We blijven proberen.')}
+ if(guest)net(nu-gehoord<11000?'':nu-geboren<9000?'Verbinden met de tafel…':'Nog geen contact. Vraag of degene die je uitnodigde het spel op zijn scherm open heeft staan. We blijven proberen. '+stand());
+ else net(lijnen.some(l=>l.op)||peer?.open?'':nu-geboren<9000?'':'Geen verbinding met internet. We blijven proberen. '+stand());if(TOON)net(stand())}
 setInterval(()=>{const nu=Date.now();
  if(guest){stuurBaas();if(boss.presence.contact&&nu-gehoord>11000){boss.presence={};gezien='';fire()}if(nu-gehoordRtc>10000&&nu-belde>15000)bel()}
  else for(const[k,f]of far)if(nu-f.t>12000){try{f.rtc?.close()}catch{}far.delete(k);fire()}status()},2500);
@@ -662,7 +663,7 @@ window.claude={use:async n=>n==='room'?room:null};
 window.SJ_NET=()=>({guest,rtc:guest?!!up?.open&&Date.now()-gehoordRtc<8000:[...far.values()].map(f=>!!rtcGoed(f)),relais:lijnen.map(l=>l.op),gasten:far.size,contact:guest?Date.now()-gehoord<11000:undefined});
 const url=location.href.split('#')[0].split('?')[0]+'#tafel-'+code;$('link').value=url;$('link').onfocus=e=>e.target.select();
 if(navigator.share)$('share').onclick=()=>navigator.share({title:'Slabberjanspel',text:'Schuif aan voor een potje Slabberjan',url}).catch(()=>{});
-else{$('share').textContent='Kopieer de uitnodiging';$('share').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('share').textContent='Gekopieerd'}catch{$('link').focus()}}}
+else{$('share').textContent='Kopieer de uitnodiging';if($('inv1'))$('inv1').textContent='Tik op de gele knop en plak de link in WhatsApp of een mailtje.';$('share').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('share').textContent='Gekopieerd'}catch{$('link').focus()}}}
 addEventListener('hashchange',()=>location.reload());
 if(location.protocol==='file:'){$('link').value='Zet dit bestand eerst op een website.';$('share').disabled=true}
 start();status();

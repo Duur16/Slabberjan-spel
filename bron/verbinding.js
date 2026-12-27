@@ -3,7 +3,7 @@
    Route 1: rechtstreeks van telefoon naar telefoon (WebRTC, via PeerJS).
    Route 2: via openbare doorgeefservers (MQTT), versleuteld met de code uit de uitnodiging. Werkt ook als een netwerk route 1 blokkeert.
    Beide routes lopen tegelijk; volgnummers zorgen dat een oud bericht nooit een nieuwer overschrijft. */
-const PRE='slabberjanspel-',$=i=>document.getElementById(i),OPT={},SERVERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const PRE='slabberjanspel-',$=i=>document.getElementById(i),OPT={},SERVERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://mqtt.eclipseprojects.io/mqtt'];
 const NS=window.SJ_NS=((new URLSearchParams(location.search).get('speler')||'').match(/^[a-z0-9]{1,8}$/)||[''])[0]; // ?speler=2: tweede speler in dezelfde browser, om te testen
 const ls=(k,v)=>{try{return v===undefined?localStorage.getItem(k):localStorage.setItem(k,v)}catch{return null}},ALF='abcdefghijkmnpqrstuvwxyz23456789',willek=n=>[...crypto.getRandomValues(new Uint8Array(n))].map(x=>ALF[x%32]).join('');
 const hash=(location.hash.match(/^#tafel-([a-z0-9]{8,16})$/)||[])[1];
@@ -62,9 +62,10 @@ async function open_(b){try{const m=JSON.parse(dec.decode(await crypto.subtle.de
 klaar.then(()=>{lijnen=SERVERS.map(u=>new Lijn(u))}).catch(()=>{});
 
 /* ---------- hartslag en melding ---------- */
+const stand=()=>'Verbindingscode: '+(peer?.open?'A':'a')+((guest?up?.open:[...far.values()].some(rtcGoed))?'B':'b')+lijnen.map(l=>l.op?1:0).join('')+(guest?'':' G'+far.size),TOON=/[?&]net\b/.test(location.search);
 function status(){const nu=Date.now();
- if(guest)net(nu-gehoord<11000?'':nu-geboren<9000?'Verbinden met de tafel…':'Nog geen contact. Vraag of degene die je uitnodigde het spel op zijn scherm open heeft staan. We blijven proberen.');
- else net(lijnen.some(l=>l.op)||peer?.open?'':nu-geboren<9000?'':'Geen verbinding met internet. We blijven proberen.')}
+ if(guest)net(nu-gehoord<11000?'':nu-geboren<9000?'Verbinden met de tafel…':'Nog geen contact. Vraag of degene die je uitnodigde het spel op zijn scherm open heeft staan. We blijven proberen. '+stand());
+ else net(lijnen.some(l=>l.op)||peer?.open?'':nu-geboren<9000?'':'Geen verbinding met internet. We blijven proberen. '+stand());if(TOON)net(stand())}
 setInterval(()=>{const nu=Date.now();
  if(guest){stuurBaas();if(boss.presence.contact&&nu-gehoord>11000){boss.presence={};gezien='';fire()}if(nu-gehoordRtc>10000&&nu-belde>15000)bel()}
  else for(const[k,f]of far)if(nu-f.t>12000){try{f.rtc?.close()}catch{}far.delete(k);fire()}status()},2500);
@@ -77,7 +78,7 @@ window.claude={use:async n=>n==='room'?room:null};
 window.SJ_NET=()=>({guest,rtc:guest?!!up?.open&&Date.now()-gehoordRtc<8000:[...far.values()].map(f=>!!rtcGoed(f)),relais:lijnen.map(l=>l.op),gasten:far.size,contact:guest?Date.now()-gehoord<11000:undefined});
 const url=location.href.split('#')[0].split('?')[0]+'#tafel-'+code;$('link').value=url;$('link').onfocus=e=>e.target.select();
 if(navigator.share)$('share').onclick=()=>navigator.share({title:'Slabberjanspel',text:'Schuif aan voor een potje Slabberjan',url}).catch(()=>{});
-else{$('share').textContent='Kopieer de uitnodiging';$('share').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('share').textContent='Gekopieerd'}catch{$('link').focus()}}}
+else{$('share').textContent='Kopieer de uitnodiging';if($('inv1'))$('inv1').textContent='Tik op de gele knop en plak de link in WhatsApp of een mailtje.';$('share').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('share').textContent='Gekopieerd'}catch{$('link').focus()}}}
 addEventListener('hashchange',()=>location.reload());
 if(location.protocol==='file:'){$('link').value='Zet dit bestand eerst op een website.';$('share').disabled=true}
 start();status();
