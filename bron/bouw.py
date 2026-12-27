@@ -19,9 +19,9 @@ r('</title>',f'''</title>
 <meta name="description" content="Een oud Zeeuws ruilspel met houten doppen. Speel tegen de computer of samen, ieder op een eigen telefoon.">
 <meta property="og:title" content="Slabberjanspel"><meta property="og:description" content="Schuif aan voor een potje Slabberjan. Je hebt geen account nodig."><meta property="og:type" content="website"><meta property="og:url" content="{U}"><meta property="og:image" content="{U}voorbeeld.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f3154"><link rel="icon" href="icoon.png"><link rel="apple-touch-icon" href="icoon.png"><link rel="manifest" href="manifest.json">''')
-r(re.search(r'<p>Uitnodigen:.*?</p>',s).group(0),'''<p id="net" role="status"></p>
-<div id="inv" hidden><p>Stuur deze uitnodiging naar de anderen. Ze hebben geen account nodig.</p><input id="link" readonly aria-label="Uitnodigingslink"><button id="share" class="go">Deel de uitnodiging</button></div>''')
-r("#obox button{width:100%}","#obox button,#inv button{width:100%}#inv{display:grid;gap:10px}.guest #setup>:not(#fan):not(.golf):not(#online):not(#versie),.guest #inv,#net:empty{display:none}.guest #online{margin-top:0}")
+r(re.search(r'<p>Uitnodigen:.*?</p>',s).group(0),'''<ol class="stappen"><li>Tik op de gele knop en kies bijvoorbeeld WhatsApp.</li><li>Verstuur het bericht en kom terug naar dit scherm.</li><li>Zie je iedereen hieronder staan? Tik dan op verder.</li></ol>
+<div id="inv"><button id="share" class="go groot">Stuur de uitnodiging</button><input id="link" readonly aria-label="Uitnodigingslink"></div>''')
+r("#inv button{width:100%}","#inv button{width:100%}#inv{display:grid;gap:8px}#inv input{font-size:15px;min-height:42px;opacity:.85}")
 r("if(!want&&store.game","if(!window.GUEST&&!want&&store.game")
 r('ORD.pen.includes(v.hand?.[i])?v.hand[i]:null','(v.hand?.[i]==="?"||ORD.pen.includes(v.hand?.[i]))?v.hand[i]:null')
 i=re.search(r'<script type="module">\{\nconst \$=i',s).start()

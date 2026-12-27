@@ -2,7 +2,7 @@
 Het oude slabberjan spel digitaal speelbaar gemaakt. Tegen de computer of andere spelers.
 
 ## Spelen
-Open https://duur16.github.io/Slabberjan-spel/ en tik op "Samen spelen" om anderen uit te nodigen. Niemand heeft een account nodig.
+Open https://duur16.github.io/Slabberjan-spel/ en kies "Samen, elk op een eigen telefoon" om anderen uit te nodigen. Niemand heeft een account nodig.
 
 Telefoons verbinden rechtstreeks met elkaar (PeerJS). Lukt dat niet, dan gaat het verkeer versleuteld via openbare doorgeefservers (MQTT).
 

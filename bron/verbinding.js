@@ -79,6 +79,6 @@ const url=location.href.split('#')[0].split('?')[0]+'#tafel-'+code;$('link').val
 if(navigator.share)$('share').onclick=()=>navigator.share({title:'Slabberjanspel',text:'Schuif aan voor een potje Slabberjan',url}).catch(()=>{});
 else{$('share').textContent='Kopieer de uitnodiging';$('share').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('share').textContent='Gekopieerd'}catch{$('link').focus()}}}
 addEventListener('hashchange',()=>location.reload());
-if(location.protocol==='file:'){$('inv').firstElementChild.textContent='Zet dit bestand eerst op een website. Daarna staat hier een link om te delen.';$('link').hidden=$('share').hidden=true}
+if(location.protocol==='file:'){$('link').value='Zet dit bestand eerst op een website.';$('share').disabled=true}
 start();status();
 }
