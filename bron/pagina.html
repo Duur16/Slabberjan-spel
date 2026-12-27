@@ -458,7 +458,7 @@ async function choose(i,dealer){
  if(p.cid)return far(i,top?['Houden']:[dealer?'Nieuwe uit de zak':`Ruil met ${left}`,'Houden'],top);
  const many=humans().length>1;
  if(many){say(p.n+' is aan de beurt');panel(null,`Geef de telefoon aan ${p.n}`,'De anderen kijken even weg.');await ask([[`Ik ben ${p.n}`,1,'go']])}
- else say('Jij bent aan de beurt');
+ else{say(p.n+' is aan de beurt');$('say').textContent=z('Jij bent aan de beurt')}
  panel(s,nm(s),top?'Een van de hoogste stukken! Die houd je altijd.':hint(s)+(dealer?' Jij hebt de zak: pak een nieuwe dop of houd deze.':` Ruil met ${left}, of houd deze dop.`));
  const v=await ask(top?[['Houden',false,'go']]:[[dealer?'Nieuwe uit de zak':`Ruil met ${left}`,true,'go'],['Houden',false]]);
  if(many)panel(null,'Dop verstopt');return v}

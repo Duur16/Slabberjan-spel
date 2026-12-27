@@ -73,7 +73,7 @@ label{display:grid;gap:4px;font-weight:700}
 <button data-m="les"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500Q8.500 4 4 5v13.500q4.500-1 8 1.500 3.500-2.500 8-1.500V5q-4.500-1-8 1.500zM12 6.500V20"/></svg><span><b>Leer het spel</b>Proefrondje met uitleg, 2 minuten</span></button>
 </div>
 <button class="quiet" id="bInst">Instellingen</button>
-<p id="versie">Versie 27 december 2026, 11:55</p>
+<p id="versie">Versie 27 december 2026, 11:59</p>
 </section>
 
 <section class="sch" data-s="wie" hidden>
@@ -896,7 +896,7 @@ async function choose(i,dealer){
  if(p.cid)return far(i,top?['Houden']:[dealer?'Nieuwe uit de zak':`Ruil met ${left}`,'Houden'],top);
  const many=humans().length>1;
  if(many){say(p.n+' is aan de beurt');panel(null,`Geef de telefoon aan ${p.n}`,'De anderen kijken even weg.');await ask([[`Ik ben ${p.n}`,1,'go']])}
- else say('Jij bent aan de beurt');
+ else{say(p.n+' is aan de beurt');$('say').textContent=z('Jij bent aan de beurt')}
  panel(s,nm(s),top?'Een van de hoogste stukken! Die houd je altijd.':hint(s)+(dealer?' Jij hebt de zak: pak een nieuwe dop of houd deze.':` Ruil met ${left}, of houd deze dop.`));
  const v=await ask(top?[['Houden',false,'go']]:[[dealer?'Nieuwe uit de zak':`Ruil met ${left}`,true,'go'],['Houden',false]]);
  if(many)panel(null,'Dop verstopt');return v}
