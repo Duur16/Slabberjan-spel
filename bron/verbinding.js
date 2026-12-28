@@ -10,6 +10,14 @@ const hash=(location.hash.match(/^#tafel-([a-z0-9]{8,16})$/)||[])[1];
 let code=ls('slabberjan-code'+NS);if(!code){code=willek(10);ls('slabberjan-code'+NS,code)}
 const guest=!!hash&&hash!==code;window.GUEST=guest;const tafel=guest?hash:code;
 if(guest){document.documentElement.classList.add('guest');try{if(sessionStorage.getItem('sj-tafel')!==hash){sessionStorage.removeItem('sj-want');sessionStorage.setItem('sj-tafel',hash)}}catch{}}
+/* een gast die de uitnodiging opnieuw opent, krijgt in een nieuw tabblad zijn eigen plek terug */
+const ZIT='slabberjan-zit'+NS;let plek={};
+if(guest)try{const p=JSON.parse(ls(ZIT)||'{}');if(p?.tafel===hash&&/^[a-z0-9]{4,12}$/.test(p.cid)){plek=p;if(!sessionStorage.getItem('sj-want')){sessionStorage.setItem('sj-cid',p.cid);if(p.want&&Date.now()-p.t<432e5)sessionStorage.setItem('sj-want',p.want)}}}catch{}
+const onthoud=w=>{if(!guest||!w&&!plek.cid)return;plek={tafel:hash,cid:w?w.cid:plek.cid,want:w?w.t:'',t:Date.now()};ls(ZIT,JSON.stringify(plek))};
+/* dezelfde tafel in twee tabbladen geeft twee spelen door elkaar: het nieuwste tabblad neemt het over, het oude stopt */
+const TAB='slabberjan-tab'+NS+(guest?'-'+hash:''),TIK=willek(8);ls(TAB,TIK);
+const elders=()=>{const t=ls(TAB);if(!t||t===TIK||window.SJ_ELDERS)return;window.SJ_ELDERS=true;location.replace('elders.html'+location.search+(guest?location.hash:''))};
+addEventListener('storage',e=>{if(e.key===TAB)elders()});addEventListener('pageshow',elders);
 const GID=willek(12),hs=[],far=new Map,boss={peer:'baas',presence:{}},geboren=Date.now();
 let me={},nr=0,gehoord=0,gehoordRtc=0,bossNr=0,gezien='';
 const fire=()=>hs.forEach(h=>h({})),net=t=>{const e=$('net');if(e.textContent!==t)e.textContent=t},volg=()=>nr=Math.max(nr+1,Date.now());
@@ -24,13 +32,14 @@ function ruil(f,hun,zend){const r=R();if(!r||typeof hun!=='string')return;const 
 const obj=x=>x&&typeof x==='object'?x:null;
 function vanGast(m,c){if(guest||!obj(m)||typeof m.g!=='string'||!/^[a-z0-9]{12}$/.test(m.g))return;if(m.rl){if(far.get(m.g)?.presence.want)R()?.neem(m.rl);return}let f=far.get(m.g);if(!f){if(far.size>30)return;f={peer:m.g,presence:{},n:0,rtc:null,rtcT:0};far.set(m.g,f)}
  f.t=Date.now();if(c){f.rtc=c;f.rtcT=f.t}if(m.weg){far.delete(m.g);fire();return}
- if(Number(m.n)>f.n){f.n=Number(m.n);const d=obj(m.d)||{},n={want:obj(d.want),ans:obj(d.ans),re:obj(d.re),ch:Array.isArray(d.ch)?d.ch:null},ch=JSON.stringify(n)!==JSON.stringify(f.presence);f.presence=n;if(ch)fire()}
- stuurGast(f);if(f.presence.want)ruil(f,m.r,x=>naarGast(f,x))}
+ if(Number(m.n)>f.n){f.n=Number(m.n);const d=obj(m.d)||{},n={want:obj(d.want),ans:obj(d.ans),re:obj(d.re),ch:Array.isArray(d.ch)?d.ch:null},ch=JSON.stringify(n)!==JSON.stringify(f.presence);f.presence=n;if(ch)fire();stuurGast(f)} // een bericht komt via meer servers binnen: één antwoord is genoeg
+ if(f.presence.want)ruil(f,m.r,x=>naarGast(f,x))}
 function vanBaas(m,rtc){if(!guest||!obj(m))return;gehoord=Date.now();if(rtc)gehoordRtc=gehoord;if(m.rl){if(me.want)R()?.neem(m.rl);return}if(me.want)ruil(baasRuil,m.r,x=>naarBaas({g:GID,...x}));if(Number(m.n)<=bossNr)return;bossNr=Number(m.n);const h=obj(m.h),j=JSON.stringify(h);if(j!==gezien||!boss.presence.contact){gezien=j;boss.presence={host:h,contact:true};fire()}status()}
 
 /* ---------- versturen ---------- */
 const rtcGoed=f=>f.rtc?.open&&Date.now()-f.rtcT<8000;
-function stuurGast(f){naarGast(f,{n:volg(),h:mask(f.presence.want?.cid),r:R()?.merk()})}
+function stuurGast(f){if(me.host===undefined)return; // het spel is nog aan het laden
+ naarGast(f,{n:volg(),h:mask(f.presence.want?.cid),r:R()?.merk()})}
 function naarGast(f,m){if(rtcGoed(f)){try{f.rtc.send(m);return}catch{}}relais('g/'+f.peer,m)}
 function stuurBaas(extra){const m={g:GID,n:volg(),d:{want:me.want||null,ans:me.ans||null,re:me.re||null,ch:me.ch||null},r:R()?.merk(),...extra};naarBaas(m)}
 function naarBaas(m){let ok=false;if(up?.open)try{up.send(m);ok=Date.now()-gehoordRtc<8000}catch{}if(!ok)relais('h',m)}
@@ -73,14 +82,16 @@ const stand=()=>'Verbindingscode: '+(peer?.open?'A':'a')+((guest?up?.open:[...fa
 function status(){const nu=Date.now();
  if(guest)net(nu-gehoord<11000?'':nu-geboren<9000?'Verbinden met de tafel…':'Nog geen contact. Vraag of degene die je uitnodigde het spel op zijn scherm open heeft staan. We blijven proberen. '+stand());
  else net(lijnen.some(l=>l.op)||peer?.open?'':nu-geboren<9000?'':'Geen verbinding met internet. We blijven proberen. '+stand());if(TOON)net(stand())}
-setInterval(()=>{const nu=Date.now();
+let tikT=Date.now();setInterval(()=>{elders();const nu=Date.now(),sliep=nu-tikT>7000;tikT=nu;if(sliep)far.forEach(f=>f.t=nu); // de telefoon van de tafelbaas stond stil, niet die van de gasten
  if(guest){stuurBaas();if(boss.presence.contact&&nu-gehoord>11000){boss.presence={};gezien='';fire()}if(nu-gehoordRtc>10000&&nu-belde>15000)bel()}
  else for(const[k,f]of far)if(nu-f.t>12000){try{f.rtc?.close()}catch{}far.delete(k);fire()}status()},2500);
 setInterval(()=>lijnen.forEach(l=>l.hart()),15000);
 /* terug van bijvoorbeeld WhatsApp: verbindingen meteen verversen, want de telefoon kan ze stil hebben verbroken */
-let weg=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){weg=Date.now();return}if(Date.now()-weg<4000)return;lijnen.forEach(l=>l.opnieuw());if(peer&&!peer.destroyed)try{if(!peer.disconnected)peer.disconnect();else peer.reconnect()}catch{}if(guest)stuurBaas()});
+const ververs=()=>{lijnen.forEach(l=>l.opnieuw());if(peer&&!peer.destroyed)try{if(!peer.disconnected)peer.disconnect();else peer.reconnect()}catch{}if(guest)stuurBaas()};
+let weg=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){weg=Date.now();return}elders();if(Date.now()-weg>=4000)ververs()});
+addEventListener('online',ververs); // van wifi naar mobiel internet, of terug
 addEventListener('pagehide',()=>{if(guest)try{up?.send({g:GID,n:volg(),weg:1})}catch{}});
-const room={peers:()=>guest?[boss,{peer:'ik',presence:me}]:[{peer:'ik',presence:me},...far.values()],presence:async p=>{me={...me,...p};push();setTimeout(fire)},onPeers:h=>{hs.push(h);setTimeout(fire)}};
+const room={peers:()=>guest?[boss,{peer:'ik',presence:me}]:[{peer:'ik',presence:me},...far.values()],presence:async p=>{if('want'in p)onthoud(p.want);me={...me,...p};push();setTimeout(fire)},onPeers:h=>{hs.push(h);setTimeout(fire)}};
 window.claude={use:async n=>n==='room'?room:null};
 window.SJ_NET=()=>({guest,rtc:guest?!!up?.open&&Date.now()-gehoordRtc<8000:[...far.values()].map(f=>!!rtcGoed(f)),relais:lijnen.map(l=>l.op),gasten:far.size,contact:guest?Date.now()-gehoord<11000:undefined});
 const url=location.href.split('#')[0].split('?')[0]+'#tafel-'+code;$('link').value=url;$('link').onfocus=e=>e.target.select();

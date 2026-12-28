@@ -24,7 +24,7 @@ window.Klank=(()=>{
    smoel:()=>{const t=.05;for(let i=0;i<16;i++)toon(95+Math.random()*20,t+i*.042,.03,.4,{type:'sawtooth',filter:420,q:1});sis(.05,.65,.12,{f:700,q:.7,at:.05})},
    pispot:()=>{for(let i=0;i<8;i++)toon(500+Math.random()*500,i*.12,.07,.16,{naar:1200+Math.random()*700,at:.01});bel(.05,880,.08,.5)},
    slab:()=>{toon(150,0,.28,.9,{type:'sawtooth',naar:[190,110],filter:[500,800,400],q:2,at:.05});sis(0,.25,.1,{f:900,q:.8,at:.05})},
-   trom:()=>{for(let i=0;i<22;i++)sis(i*.04,.045,.35+i*.05,{f:240,q:1.2});},slot:()=>{toon(98,0,.7,.7,{naar:55});sis(0,.2,.25,{f:260})},
+   beurt:()=>{bel(0,784,.14,.7);bel(.16,1047,.14,.9)},trom:()=>{for(let i=0;i<22;i++)sis(i*.04,.045,.35+i*.05,{f:240,q:1.2});},slot:()=>{toon(98,0,.7,.7,{naar:55});sis(0,.2,.25,{f:260})},
    lach:()=>{const f=190+Math.random()*130;for(let i=0;i<5;i++)ha(i*.15,f*(1-i*.03),.95)},mopper:()=>{const f=110+Math.random()*50;toon(f,0,.3,1,{type:'sawtooth',naar:f*1.25,filter:[380,520],q:3,at:.05});toon(f*1.15,.38,.45,1,{type:'sawtooth',naar:f*.75,filter:[500,300],q:3,at:.05})},
    win:()=>{const m=[[392,0],[523,.16],[659,.32],[784,.48],[659,.72],[784,.88],[1047,1.04]];m.forEach(([f,t],i)=>{const l=i===6?.9:.2;toon(f,t,l,.2,{type:'square',filter:f*2,q:.7,at:.02});toon(f/2,t,l,.16,{type:'triangle'})});for(let i=0;i<8;i++)munt(1.05+i*.09,.07)},
    prijs:()=>[880,1109,1319,1760].forEach((f,i)=>bel(i*.09,f,.1,.6)),knap:()=>sis(0,.012+Math.random()*.02,.02+Math.random()*.045,{f:1800+Math.random()*2500,q:1.5}),

@@ -12,7 +12,7 @@ r('@VERSIE@',f'{d.day} {M[d.month-1]} {d.year}, {d:%H:%M}')
 r('/*@SCENE@*/',L('scene.js'));r('/*@KLANK@*/',L('klank.js'))
 r('@BLAD@','data:image/jpeg;base64,'+base64.b64encode(open(os.path.join(B,'blad.jpg'),'rb').read()).decode())
 open(os.path.join(UIT,'claude.html'),'w',encoding='utf-8').write(s)
-# website: verbinding zonder account, ranglijst en nette voorvertoning bij delen
+# website: three.js van de eigen site, verbinding zonder account, ranglijst en nette voorvertoning bij delen
 s=re.sub(r'<meta name="claude:search"[^>]*>\n','',s)
 U='https://duur16.github.io/Slabberjan-spel/'
 r('</title>',f'''</title>
@@ -21,6 +21,7 @@ r('</title>',f'''</title>
 <meta name="theme-color" content="#0f3154"><link rel="icon" href="icoon.png"><link rel="apple-touch-icon" href="icoon.png"><link rel="manifest" href="manifest.json">''')
 r(re.search(r'<p>Uitnodigen:.*?</p>',s).group(0),'''<ol class="stappen"><li id="inv1">Tik op de gele knop en kies bijvoorbeeld WhatsApp.</li><li>Verstuur het bericht en kom terug naar dit scherm.</li><li>Zie je iedereen hieronder staan? Tik dan op verder.</li></ol>
 <div id="inv"><button id="share" class="go groot">Stuur de uitnodiging</button><input id="link" readonly aria-label="Uitnodigingslink"></div>''')
+r('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js','./three.module.min.js')
 r("#inv button{width:100%}","#inv button{width:100%}#inv{display:grid;gap:8px}#inv input{font-size:15px;min-height:42px;opacity:.85}")
 r("if(!want&&store.game","if(!window.GUEST&&!want&&store.game")
 r('ORD.pen.includes(v.hand?.[i])?v.hand[i]:null','(v.hand?.[i]==="?"||ORD.pen.includes(v.hand?.[i]))?v.hand[i]:null')
